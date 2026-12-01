@@ -5,6 +5,7 @@
 
 /* inline: utilities read the --background etc. variables where they are used, so .dark always applies. */
 @theme inline {
+  --font-sans: var(--font-brand), 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
@@ -134,3 +135,7 @@
     @apply bg-muted/40 text-foreground antialiased;
   }
 }
+
+/* Schibsted Grotesk's tabular figures give the comma a full figure width ("$12 ,500"). Amounts use its normal figures,
+   which are already close to even width. Outside any layer so it wins over the tabular-nums utility. */
+.tabular-nums { font-variant-numeric: normal; }

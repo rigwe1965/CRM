@@ -2,17 +2,15 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import localFont from "next/font/local";
 import "./globals.css";
+import { BRAND_COLOR_CSS } from "@/lib/brand-color";
 import { ThemeProvider } from "@/components/theme-provider";
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
-});
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-  weight: "100 900",
+// Schibsted Grotesk (OFL), served from this app (no third-party font service). Used through --font-sans in globals.css.
+const brandFont = localFont({
+  src: "./fonts/SchibstedGrotesk-latin-wght.woff2",
+  weight: "400 900",
+  variable: "--font-brand",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -28,10 +26,10 @@ export default async function RootLayout({
   // Set per request by src/middleware.ts; the theme script below must carry it to run under the CSP.
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+    <html lang="en" className={brandFont.variable} suppressHydrationWarning>
+      {/* NEXT_PUBLIC_BRAND_COLOR: optional, see src/lib/brand-color.ts. Unset adds nothing. */}
+      {BRAND_COLOR_CSS ? <head><style dangerouslySetInnerHTML={{ __html: BRAND_COLOR_CSS }} /></head> : null}
+      <body className="antialiased">
         <ThemeProvider nonce={nonce}>{children}</ThemeProvider>
       </body>
     </html>
