@@ -50,13 +50,13 @@ type Spec = {
 
 const SPECS: Spec[] = [
   { id: "simple", bank: "FirstBank", statusText: "Transfer successful", amountText: "$150.00", sender: "Ada Obi", date: "2026-11-03", reference: "TRX-2026-0042", status: "COMPLETED", amount: 150, currency: "USD", expect: { ok: true } },
-  { id: "naira", bank: "GTBank", statusText: "Transaction Successful", amountText: "₦85,000.00", sender: "Chioma Eze", date: "2026-11-02", reference: "NIP260211000123", status: "COMPLETED", amount: 85000, currency: "NGN", expect: { ok: true } },
+  { id: "pounds", bank: "Barclays", statusText: "Payment Successful", amountText: "£850.00", sender: "Chloe Evans", date: "2026-11-02", reference: "FPS260211000123", status: "COMPLETED", amount: 850, currency: "GBP", expect: { ok: true } },
   { id: "euro", bank: "Deutsche Bank", statusText: "Payment completed", amountText: "€467.30", sender: "Marie Dupont", date: "2026-10-30", reference: "SEPA-88412", status: "COMPLETED", amount: 467.3, currency: "EUR", expect: { ok: true } },
-  { id: "tilted-photo", bank: "Access Bank", statusText: "Successful", amountText: "NGN 120,500.00", sender: "Sade Bello", date: "2026-11-04", reference: "ACC-7731", status: "COMPLETED", amount: 120500, currency: "NGN", tilted: true, expect: { ok: true } },
+  { id: "tilted-photo", bank: "Lloyds Bank", statusText: "Successful", amountText: "GBP 1,205.00", sender: "Sade Bello", date: "2026-11-04", reference: "ACC-7731", status: "COMPLETED", amount: 1205, currency: "GBP", tilted: true, expect: { ok: true } },
   { id: "no-date", bank: "Zenith Bank", statusText: "Transfer completed", amountText: "$75.00", sender: "Tunde Ade", status: "COMPLETED", amount: 75, currency: "USD", expect: { ok: true } },
   // Receipts that must not become a payment.
   { id: "pending", bank: "FirstBank", statusText: "Transfer pending - awaiting confirmation", amountText: "$150.00", sender: "Ada Obi", date: "2026-11-03", reference: "TRX-2026-0043", status: "PENDING", amount: 150, currency: "USD", expect: { blocking: /still pending/ } },
-  { id: "failed", bank: "GTBank", statusText: "Transaction failed - reversed", amountText: "₦85,000.00", sender: "Chioma Eze", date: "2026-11-02", status: "FAILED", amount: 85000, currency: "NGN", expect: { blocking: /failed or reversed/ } },
+  { id: "failed", bank: "Barclays", statusText: "Transaction failed - reversed", amountText: "£850.00", sender: "Chloe Evans", date: "2026-11-02", status: "FAILED", amount: 850, currency: "GBP", expect: { blocking: /failed or reversed/ } },
   { id: "no-status-word", bank: "Some Bank", amountText: "$150.00", sender: "Ada Obi", date: "2026-11-03", reference: "TRX-9", status: "UNCLEAR", amount: 150, currency: "USD", expect: { blocking: /does not clearly say/ } },
   { id: "no-currency", bank: "Some Bank", statusText: "Transfer successful", amountText: "150.00", sender: "Ada Obi", date: "2026-11-03", status: "COMPLETED", amount: 150, expect: { blocking: /currency is not shown/ } },
   { id: "future-date", bank: "Some Bank", statusText: "Transfer successful", amountText: "$150.00", sender: "Ada Obi", date: "2026-12-24", status: "COMPLETED", amount: 150, currency: "USD", expect: { blocking: /in the future/ } },

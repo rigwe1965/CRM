@@ -31,7 +31,7 @@ const priceOf = (plan: PlanKey) => {
 const planForPrice = (priceId: string | undefined): PlanKey | undefined => PAID_PLANS.find((p) => priceId && priceOf(p) === priceId);
 
 /** Currencies a business may be asked to pay in. Each one must also be added to the plan's Stripe price (currency options). */
-export const BILLING_CURRENCIES = ["USD", "EUR", "GBP", "NGN", "CAD", "AUD", "ZAR", "GHS", "KES", "AED"] as const;
+export const BILLING_CURRENCIES = ["USD", "EUR", "GBP", "CAD", "AUD", "ZAR", "GHS", "KES", "AED"] as const;
 export type BillingCurrency = (typeof BILLING_CURRENCIES)[number];
 
 /** Stripe Tax on Checkout. Off until Stripe Tax is set up in the Stripe account: Stripe refuses the session otherwise. */

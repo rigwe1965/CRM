@@ -82,7 +82,7 @@ describe("summarize agrees with integer-cent arithmetic", () => {
 describe("sumMoney / addMoney agree with integer-cent arithmetic", () => {
   it("per-currency totals are exact and independent of order and grouping", () => {
     const r = rng(7);
-    const codes = ["USD", "EUR", "GBP", "NGN"];
+    const codes = ["USD", "EUR", "GBP", "CAD"];
     for (let run = 0; run < RUNS; run++) {
       const entries = Array.from({ length: int(r, 0, 40) }, () => ({ cur: codes[int(r, 0, 3)], c: int(r, -500_000, 5_000_000) }));
       const exact: Record<string, number> = {};

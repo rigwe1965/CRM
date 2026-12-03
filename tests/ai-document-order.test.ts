@@ -26,7 +26,7 @@ import type { ReadOrder } from "@/lib/ai/documents/order-prompt";
 const NOW = new Date("2026-11-04T10:00:00Z");
 const user = { id: "u1", tenantId: "t1", role: "SALES", name: "Sam", tenantWritable: true } as never;
 const order = (over: Partial<ReadOrder> = {}): ReadOrder => ({
-  readable: true, customerName: "Ada Obi", customerPhone: "+234 803 111 2222", currency: "ngn", printedTotal: 250,
+  readable: true, customerName: "Ada Obi", customerPhone: "+234 803 111 2222", currency: "cad", printedTotal: 250,
   items: [{ productType: "Body wave", lengthInches: "18", quantity: 2, unitPrice: 100 }, { productType: "Frontal", quantity: 1, unitPrice: 50 }],
   ...over,
 });
@@ -55,7 +55,7 @@ describe("buildOrder", () => {
     const out = buildOrder(order());
     expect(out.blocking).toEqual([]);
     expect(out.warnings).toEqual([]);
-    expect(out.draft).toMatchObject({ currency: "NGN", printedTotal: 250 });
+    expect(out.draft).toMatchObject({ currency: "CAD", printedTotal: 250 });
     expect(out.draft?.items).toHaveLength(2);
   });
 
@@ -151,7 +151,7 @@ describe("readOrderFile", () => {
     const [ctx, kind, raw, extra] = proposeMock.mock.calls[0];
     expect(ctx).toMatchObject({ conversationId: "cv1" });
     expect(kind).toBe("DEAL_CREATE");
-    expect(raw).toMatchObject({ contactId: "c1", title: "Order for Ada Obi", currency: "NGN" });
+    expect(raw).toMatchObject({ contactId: "c1", title: "Order for Ada Obi", currency: "CAD" });
     expect(raw.items).toEqual([{ productType: "Body wave", lengthInches: "18", quantity: 2, unitPrice: 100 }, { productType: "Frontal", quantity: 1, unitPrice: 50 }]);
     expect(extra.warning).toMatch(/Read from a picture of the customer's message/);
   });
@@ -175,7 +175,7 @@ describe("readOrderFile", () => {
     const out = await readOrderFile(user, jpg, { now: NOW, client: clientWith(reply(order({ customerPhone: undefined }))) });
     expect(out.outcome).toBe("pick_customer");
     expect(out.candidates).toEqual([{ id: "c1", label: "Ada Obi (…2222)" }, { id: "c2", label: "Ada Obi" }]);
-    expect(out.draft).toMatchObject({ currency: "NGN" });
+    expect(out.draft).toMatchObject({ currency: "CAD" });
     expect(proposeMock).not.toHaveBeenCalled();
   });
 
@@ -238,18 +238,18 @@ describe("readOrderFile", () => {
 });
 
 describe("chooseCustomer", () => {
-  const draft = { currency: "NGN", items: [{ productType: "Body wave", quantity: 2, unitPrice: 100 }] };
+  const draft = { currency: "CAD", items: [{ productType: "Body wave", quantity: 2, unitPrice: 100 }] };
 
   it("makes the card for the chosen contact, from a draft checked again", async () => {
     const out = await chooseCustomer(user, { conversationId: "cv0", contactId: "c1", draft, now: NOW });
     expect(out.outcome).toBe("card");
-    expect(proposeMock.mock.calls[0][2]).toMatchObject({ contactId: "c1", title: "Order for Ada Obi", currency: "NGN" });
+    expect(proposeMock.mock.calls[0][2]).toMatchObject({ contactId: "c1", title: "Order for Ada Obi", currency: "CAD" });
     expect(proposeMock.mock.calls[0][3].warning).toMatch(/chose the customer from a list/);
     expect(convo.appendMessages.mock.calls[0][2].map((m: { role: string }) => m.role)).toEqual(["USER", "ASSISTANT"]);
   });
 
   it("refuses a draft that is not a complete order and a contact the person cannot see", async () => {
-    for (const bad of [{ currency: "NGN", items: [{ productType: "x", quantity: 1 }] }, { currency: "naira", items: draft.items }, { currency: "NGN", items: [] }, null]) {
+    for (const bad of [{ currency: "CAD", items: [{ productType: "x", quantity: 1 }] }, { currency: "euros", items: draft.items }, { currency: "CAD", items: [] }, null]) {
       await expect(chooseCustomer(user, { conversationId: "cv0", contactId: "c1", draft: bad })).rejects.toMatchObject({ status: 422 });
     }
     db.contact.findFirst.mockResolvedValue(null);

@@ -61,7 +61,7 @@ describe("reminderPayLink", () => {
     configured.mockResolvedValue(false);
     expect(await reminderPayLink(user, deal, 100, "USD", BASE)).toBeNull();
     configured.mockResolvedValue(true);
-    expect(await reminderPayLink(user, deal, 100, "NGN", BASE)).toBeNull();
+    expect(await reminderPayLink(user, deal, 100, "CAD", BASE)).toBeNull();
     expect(await reminderPayLink(user, deal, 0, "USD", BASE)).toBeNull();
     expect(stripeApi.paymentLinks.create).not.toHaveBeenCalled();
   });

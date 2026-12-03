@@ -30,7 +30,7 @@ vi.mock("next/headers", () => ({ headers: async () => new Headers({ "x-forwarded
 vi.mock("@/lib/stock", () => ({ loadStock: async () => ({ rows: [], unmatched: [] }) }));
 vi.mock("@/lib/cashflow", () => ({
   cashflow: async () => ({
-    collected: { total: { NGN: 100 }, last30Days: {} },
+    collected: { total: { CAD: 100 }, last30Days: {} },
     owed: { amount: {}, deals: 0 },
     overdue: { amount: {}, deals: 0 },
     profit: {},

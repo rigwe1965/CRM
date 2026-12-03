@@ -34,7 +34,7 @@ const looksLikePdf = (b: Uint8Array) =>
 describe("PDF builders", () => {
   const base: DealStatement = {
     generatedAt: new Date("2026-10-20T00:00:00Z"),
-    deal: { title: "Nguyễn Thị Hương – 5 bundles", stage: "CLOSED_WON", currency: "NGN", amount: 250000.5, customer: "Ọlá Adéwálé", organization: "Acme <b>Ltd</b>", owner: "Sam" },
+    deal: { title: "Nguyễn Thị Hương – 5 bundles", stage: "CLOSED_WON", currency: "CAD", amount: 250000.5, customer: "Ọlá Adéwálé", organization: "Acme <b>Ltd</b>", owner: "Sam" },
     items: [{ productType: "Bone straight", texture: "Straight", lengthInches: "18", color: "1B", laceType: null, quantity: 2, unitPrice: 50000.25 }],
     payments: [{ paidAt: new Date("2026-10-01T00:00:00Z"), method: "BANK_TRANSFER", reference: "REF-1", amount: 100000 }],
     instalments: [{ position: 1, dueDate: new Date("2026-10-15T00:00:00Z"), amount: 150000, covered: 0, overdue: true }],
@@ -91,7 +91,7 @@ describe("PDF builders", () => {
 
 describe("GET /api/export/:entity/:id (PDF)", () => {
   const deal = {
-    id: "d1", title: 'Ada "x"; ../é', stage: "CLOSED_WON", amount: 100, currency: "NGN",
+    id: "d1", title: 'Ada "x"; ../é', stage: "CLOSED_WON", amount: 100, currency: "CAD",
     organization: { name: "Acme" }, contact: { firstName: "Nguyễn", lastName: "Hương" }, owner: { name: "Sam" },
     items: [{ productType: "Bone straight", texture: null, lengthInches: "18", color: "1B", laceType: null, quantity: 2, unitPrice: 50 }],
   };

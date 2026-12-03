@@ -7,7 +7,7 @@ import { z } from "zod";
  * tool that returns a fixed shape and nothing that reads or changes anything. The server matches the customer, checks every
  * number and builds the card; the person approves it. Pinned by a fingerprint test.
  */
-export const ORDER_PROMPT_VERSION = "1";
+export const ORDER_PROMPT_VERSION = "2";
 
 /** The Create a deal card holds at most this many items. */
 export const MAX_ORDER_ITEMS = 20;
@@ -16,7 +16,7 @@ export const ORDER_PROMPT = `You read a customer's order for a hair retailer fro
 
 Copy exactly what the picture shows. Do not calculate, correct, estimate or fill in anything that is not shown.
 - customerName and customerPhone: who the order is from, only if the picture shows a name or number (a chat header, a signature, a number written in the message). Do not invent a name.
-- currency: a 3-letter code, only if a price or the message makes it clear (a symbol or a word such as naira, dollars, pounds). Leave it out otherwise.
+- currency: a 3-letter code, only if a price or the message makes it clear (a symbol or a word such as dollars, pounds, euros). Leave it out otherwise.
 - items: one entry per product asked for, in order, up to 20. productType is the product (for example Body wave, Straight, Closure, Frontal, Bundle). texture, lengthInches (as written, such as 18 or 18/20/22), color and laceType only if stated. quantity is the number of pieces asked for; if the customer gave no number for a product, leave that product out and say so in notes. unitPrice is the price per piece only if a price is shown; leave it out when none is, never guess or work one out.
 - printedTotal only if a total is shown. notes for anything worth keeping (delivery date, a missing quantity, an address is not needed).
 - If the picture is not an order, or is unreadable, set readable to false and say why in problem.
