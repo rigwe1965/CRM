@@ -76,7 +76,7 @@ describe("what the customer sees", () => {
   it("offers no Pay now on a settled order, a currency Stripe isn't used for, or without Stripe", async () => {
     order({ paid: 1000 });
     expect(await customerOrderView("t1", "d1")).toMatchObject({ balance: 0, payAmount: 0, canPayOnline: false });
-    order({ currency: "NGN" });
+    order({ currency: "CAD" });
     expect((await customerOrderView("t1", "d1"))!.canPayOnline).toBe(false);
     order();
     stripeConfigured.mockResolvedValue(false);

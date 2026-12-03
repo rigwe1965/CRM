@@ -67,7 +67,7 @@ describe("createPaymentLink", () => {
   });
 
   it("refuses currencies other than USD and EUR", async () => {
-    mockDeal(300, 0, 0, { currency: "NGN" });
+    mockDeal(300, 0, 0, { currency: "CAD" });
     await expect(createPaymentLink(user, deal, {}, BASE)).rejects.toMatchObject({ code: "CURRENCY_NOT_SUPPORTED" });
     expect(stripeApi.paymentLinks.create).not.toHaveBeenCalled();
   });

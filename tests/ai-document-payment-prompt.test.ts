@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { PAYMENT_PROMPT, PAYMENT_PROMPT_VERSION, PAYMENT_TOOL, paymentDraft, paymentFingerprint, readPaymentInput } from "@/lib/ai/documents/payment-prompt";
 
 /** The receipt-reading instructions are pinned like AI's other prompts: an edit has to be deliberate. */
-const PINNED = { version: "2", fingerprint: "befd83751dd52e8c" };
+const PINNED = { version: "3", fingerprint: "fbeda4774a887da1" };
 
 describe("the payment receipt reading prompt", () => {
   it("is pinned: change the text or the tool and update this together with the version", () => {
