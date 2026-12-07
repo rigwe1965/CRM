@@ -13,7 +13,7 @@ export const money = (n: number, currency = "USD", compact = false) => {
   }).format(shown);
 };
 
-/** "$7,309 + €620": one figure per currency, never added together. USD first, then A to Z. */
+/** "$1,200 + €300": one figure per currency, never added together. USD first, then A to Z. */
 export const moneyMap = (m: MoneyMap, fallback = "USD", compact = false) => {
   const entries = Object.entries(m)
     .filter(([, n]) => n !== 0)

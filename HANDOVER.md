@@ -101,7 +101,7 @@ Three ways:
 - **Import:** **Import** and choose a CSV or Excel file. Lines are read and a form opens prefilled. You must still fill in the invoice number, supplier and billed-to, then click create. An error banner appears if one is missing.
 - **Print:** open an invoice and click **Print**.
 
-*Example:* `PI-20250807-001` from Yuzhou City Xiao Yuan is the sample (36 lines, 59 pieces, deal price $7,309). The printed subtotal says 7,945 but the lines add to 7,941, so check supplier sheets against the lines.
+*Example:* the sample data holds `PI-SAMPLE-001`, a made-up invoice (12 lines, 40 pieces, total $2,680). Always check a supplier's printed subtotal against its lines.
 
 ### 3.5 Stock on hand (Stock)
 
@@ -188,7 +188,6 @@ The **Stock** page compares what you bought (invoices) with what you sold (deals
 
 ## 5. Known quirks and open items
 
-- Sample invoice lines add to 7,941 but the printed subtotal is 7,945.
 - A $200 payment on "Luxe Lace – Sample Order" was probably deleted during testing. Re-enter it if it was real.
 - Stock matching is strict, so spelling and colour must agree.
 
