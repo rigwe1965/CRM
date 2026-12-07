@@ -4,6 +4,7 @@ import bcrypt from "bcryptjs";
 import { sampleInvoice } from "./sample-invoice";
 import { DEFAULT_TENANT_ID } from "../src/lib/tenant";
 import { assertSafeTarget } from "../scripts/safe-target";
+import { wipe } from "./wipe";
 
 // The seed WIPES every table. Refuse unless the database is local (or --force and CONFIRM_WIPE are given on purpose).
 assertSafeTarget();
@@ -17,23 +18,36 @@ const tenantId = DEFAULT_TENANT_ID;
 const daysFromNow = (d: number) => new Date(Date.now() + d * 86_400_000);
 
 async function main() {
-  // Clear in FK-safe order so the seed is re-runnable.
-  await prisma.invoice.deleteMany();
-  await prisma.activity.deleteMany();
-  await prisma.task.deleteMany();
-  await prisma.deal.deleteMany();
-  await prisma.contact.deleteMany();
-  await prisma.organization.deleteMany();
-  await prisma.session.deleteMany();
-  await prisma.account.deleteMany();
-  await prisma.user.deleteMany();
+  // Empty everything first (prisma/wipe.ts), so the seed is re-runnable and leaves nothing from before.
+  await wipe(prisma);
 
   // The sample data below lives in the original business. The migration creates it; a database built with
   // `db:push` has no migration data, so make sure it exists before anything points at it.
+  // Settings someone changed on the business itself are put back too.
+  const business = {
+    name: "Ivycandy Hair",
+    status: "ACTIVE",
+    plan: "internal",
+    billingStatus: "ACTIVE",
+    brandName: null,
+    senderName: null,
+    trialEndsAt: null,
+    stripeCustomerId: null,
+    stripeSubscriptionId: null,
+    currentPeriodEnd: null,
+    billingEventAt: null,
+    deletionRequestedAt: null,
+    senderDomain: null,
+    senderLocalPart: null,
+    senderDomainId: null,
+    senderVerifiedAt: null,
+    senderClaimedAt: null,
+  } as const;
+  await prisma.tenant.deleteMany({ where: { id: { not: DEFAULT_TENANT_ID } } });
   await prisma.tenant.upsert({
     where: { id: DEFAULT_TENANT_ID },
-    update: {},
-    create: { id: DEFAULT_TENANT_ID, name: "Ivycandy Hair", slug: "ivycandy" },
+    update: business,
+    create: { id: DEFAULT_TENANT_ID, slug: "ivycandy", ...business },
   });
 
   const passwordHash = await bcrypt.hash(

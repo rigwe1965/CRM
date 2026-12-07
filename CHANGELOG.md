@@ -4,6 +4,9 @@ All notable changes to the CRM. Follows [Keep a Changelog](https://keepachangelo
 
 ## [Unreleased]
 
+### Fixed
+- The seed (used to reset the hosted demo) now empties every table except the append-only audit log, and puts the business's own settings back. Before, policy and FAQ entries, tags, templates, automation settings, integrations and AI records survived a reset, and a campaign or stock adjustment would have made it fail.
+
 ### Changed
 - Tailwind CSS 3 → 4 (`@tailwindcss/postcss`, theme in `src/app/globals.css` with `@theme inline`, `tailwind.config.ts` removed). `tailwindcss-animate` replaced by `tw-animate-css` (the dialog, menu and sheet animations). New `stack-y-*` utility (Tailwind 3 spacing) where a field label is inline: v4's `space-y` would have removed the gap under it. Screens compared before and after in screenshots (25 pages, light, dark and mobile): no visible change.
 
