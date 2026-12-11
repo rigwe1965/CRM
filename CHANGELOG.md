@@ -4,6 +4,9 @@ All notable changes to the CRM. Follows [Keep a Changelog](https://keepachangelo
 
 ## [Unreleased]
 
+### Added
+- Make.com customer integration, **off by default**: `POST /api/webhooks/make/customers` creates one confirmed customer (with an "Onboard new customer" task) in the business named by `MAKE_INTEGRATION_TENANT_ID`, authenticated by a token of which only the SHA-256 hash is stored. Repeats are safe (`Idempotency-Key`, unique email per business); every result is in the audit log. No database change, no email sent. See TECHNICIAN.md, "Make.com integration".
+
 ### Fixed
 - The seed (used to reset the hosted demo) now empties every table except the append-only audit log, and puts the business's own settings back. Before, policy and FAQ entries, tags, templates, automation settings, integrations and AI records survived a reset, and a campaign or stock adjustment would have made it fail.
 
