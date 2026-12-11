@@ -26,4 +26,16 @@ describe("production keys (finding 3 and 2)", () => {
     apply({ PLATFORM_DATABASE_URL: "", ALLOW_UNRESTRICTED_DB_ROLE: "1" });
     expect(() => assertProductionEnv()).not.toThrow();
   });
+  it("starts with the Make integration off, and refuses it switched on but half set up or with a raw token", () => {
+    apply({ MAKE_INTEGRATION_ENABLED: "0" });
+    expect(() => assertProductionEnv()).not.toThrow();
+    apply({ MAKE_INTEGRATION_ENABLED: "1", MAKE_INTEGRATION_TENANT_ID: "tenant_ivycandy", MAKE_INTEGRATION_TOKEN_SHA256: "a".repeat(64) });
+    expect(() => assertProductionEnv()).not.toThrow();
+    apply({ MAKE_INTEGRATION_ENABLED: "1", MAKE_INTEGRATION_TENANT_ID: "", MAKE_INTEGRATION_TOKEN_SHA256: "a".repeat(64) });
+    expect(() => assertProductionEnv()).toThrow(/MAKE_INTEGRATION_TENANT_ID/);
+    apply({ MAKE_INTEGRATION_ENABLED: "1", MAKE_INTEGRATION_TENANT_ID: "tenant_ivycandy", MAKE_INTEGRATION_TOKEN_SHA256: "" });
+    expect(() => assertProductionEnv()).toThrow(/MAKE_INTEGRATION_TOKEN_SHA256/);
+    apply({ MAKE_INTEGRATION_TOKEN_SHA256: "the-token-itself-not-a-hash" });
+    expect(() => assertProductionEnv()).toThrow(/MAKE_INTEGRATION_TOKEN_SHA256/);
+  });
 });

@@ -127,6 +127,23 @@ export const contactListQuery = z.object({
   includeDeleted: bool.optional(),
 });
 
+/**
+ * A confirmed customer sent by the Make.com integration (src/lib/integration-customer.ts). The email is required: it is
+ * how a repeat of the same customer is recognised. Unknown fields are refused rather than silently dropped, so a
+ * mapping mistake in the Make scenario shows up as an error instead of a half-filled contact.
+ */
+export const integrationCustomerSchema = z.strictObject({
+  firstName: requiredText(100),
+  lastName: requiredText(100),
+  email: z.string().trim().toLowerCase().max(200).pipe(z.email("Enter a valid email address")),
+  phone: text(40),
+  address: text(200),
+  city: text(100),
+  state: text(100),
+  postalCode: text(20),
+  country: text(100),
+});
+
 /** One line of a customer list. Checked row by row on the server, so one bad line never sinks the others. */
 export const importContactRow = z.object({
   firstName: requiredText(100),

@@ -59,6 +59,11 @@ const productionEnv = z
     // Owner alert (src/lib/ai/platform-spend.ts): email when the month's included-AI spend nears this many US dollars. Both set, or no alert.
     INCLUDED_AI_ALERT_USD: z.string().optional(),
     INCLUDED_AI_ALERT_EMAIL: z.string().optional(),
+    // Make.com customer integration (src/lib/integration-customer.ts). Off unless ENABLED is 1.
+    MAKE_INTEGRATION_ENABLED: z.enum(["0", "1", "true", "false", ""]).optional(),
+    MAKE_INTEGRATION_TENANT_ID: z.string().optional(),
+    MAKE_INTEGRATION_TOKEN_SHA256: z.string().refine((v) => v === "" || /^[0-9a-fA-F]{64}$/.test(v.trim()), "must be the SHA-256 hash of the token, 64 hex characters (never the token itself)").optional(),
+    MAKE_INTEGRATION_TOKEN_SHA256_PREVIOUS: z.string().refine((v) => v === "" || /^[0-9a-fA-F]{64}$/.test(v.trim()), "must be the SHA-256 hash of the old token, 64 hex characters").optional(),
   })
   .superRefine((env, ctx) => {
     const add = (path: string, message: string) => ctx.addIssue({ code: "custom", path: [path], message });
@@ -96,6 +101,11 @@ const productionEnv = z
       for (const k of wa) if (!env[k]) add(k, "required together with the other WHATSAPP_ settings");
     }
     if (env.WHATSAPP_VERIFY_TOKEN && env.WHATSAPP_VERIFY_TOKEN.length < 16) add("WHATSAPP_VERIFY_TOKEN", "must be at least 16 characters");
+    // Switched on but half configured would leave the endpoint answering 404 while Make reports failures.
+    if (env.MAKE_INTEGRATION_ENABLED === "1" || env.MAKE_INTEGRATION_ENABLED === "true") {
+      if (!env.MAKE_INTEGRATION_TENANT_ID?.trim()) add("MAKE_INTEGRATION_TENANT_ID", "required when MAKE_INTEGRATION_ENABLED is on");
+      if (!env.MAKE_INTEGRATION_TOKEN_SHA256?.trim()) add("MAKE_INTEGRATION_TOKEN_SHA256", "required when MAKE_INTEGRATION_ENABLED is on");
+    }
     if (env.SIGNUP_DEV_LINKS === "1") add("SIGNUP_DEV_LINKS", "must not be set in production (it would put the signup confirmation link in the response)");
     if (!env.VERCEL && !env.NEXTAUTH_URL) add("NEXTAUTH_URL", "required outside Vercel (your public https URL)");
     if (!env.VERCEL && !env.AUTH_TRUST_HOST) add("AUTH_TRUST_HOST", "set to true when self-hosting behind your own domain");

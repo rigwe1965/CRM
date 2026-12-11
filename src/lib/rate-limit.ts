@@ -145,6 +145,8 @@ export const LIMITS = {
   /** Public website form: per visitor address, and an overall cap so a botnet can't flood the inbox. */
   webLead: { max: 5, windowMs: 10 * 60_000 },
   webLeadAll: { max: 200, windowMs: 60 * 60_000 },
+  /** The Make.com customer integration, per business: far above real onboarding volume, low enough to cap a leaked token. */
+  integration: { max: 300, windowMs: 60 * 60_000 },
   /** Public webhooks (Stripe, Meta), per sender address and kind. Generous because providers retry in bursts; fails open so an outage here never drops a real payment or message. */
   webhookIp: { max: 300, windowMs: 60_000 },
   /** Pay now on a customer order page, per visitor address. */
