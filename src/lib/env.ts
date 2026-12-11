@@ -59,6 +59,8 @@ const productionEnv = z
     // Owner alert (src/lib/ai/platform-spend.ts): email when the month's included-AI spend nears this many US dollars. Both set, or no alert.
     INCLUDED_AI_ALERT_USD: z.string().optional(),
     INCLUDED_AI_ALERT_EMAIL: z.string().optional(),
+    // The business whose admins see Settings → System (src/lib/tenant.ts). Unset: the original business.
+    PLATFORM_OWNER_TENANT_ID: z.string().optional(),
     // Make.com customer integration (src/lib/integration-customer.ts). Off unless ENABLED is 1.
     MAKE_INTEGRATION_ENABLED: z.enum(["0", "1", "true", "false", ""]).optional(),
     MAKE_INTEGRATION_TENANT_ID: z.string().optional(),

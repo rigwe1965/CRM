@@ -5,6 +5,7 @@ All notable changes to the CRM. Follows [Keep a Changelog](https://keepachangelo
 ## [Unreleased]
 
 ### Added
+- `PLATFORM_OWNER_TENANT_ID` (optional): the business whose admins see **Settings → System**. Unset, it stays the original business, so nothing changes until it is set. The settings page now takes the decision from the server (`platformOwner` on the signed-in user) instead of comparing business ids in the browser.
 - Make.com customer integration, **off by default**: `POST /api/webhooks/make/customers` creates one confirmed customer (with an "Onboard new customer" task) in the business named by `MAKE_INTEGRATION_TENANT_ID`, authenticated by a token of which only the SHA-256 hash is stored. Repeats are safe (`Idempotency-Key`, unique email per business); every result is in the audit log. No database change, no email sent. See TECHNICIAN.md, "Make.com integration".
 
 ### Fixed
