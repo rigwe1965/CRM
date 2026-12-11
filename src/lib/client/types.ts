@@ -461,7 +461,8 @@ export type UnmatchedSale = { dealId: string; dealTitle: string; product: string
 
 export type Stock = { rows: StockRow[]; unmatched: UnmatchedSale[]; defaultThreshold: number; alertsOn: boolean };
 
-export type SessionUser = { id: string; tenantId: string; name: string; email: string; role: Role; mfaPending?: boolean; tenantWritable?: boolean };
+/** `platformOwner`: an admin of the business that sees the platform's System tab (worked out on the server, src/lib/tenant.ts). */
+export type SessionUser = { id: string; tenantId: string; name: string; email: string; role: Role; mfaPending?: boolean; tenantWritable?: boolean; platformOwner?: boolean };
 
 export type CampaignAudience = {
   tagIds: string[];
